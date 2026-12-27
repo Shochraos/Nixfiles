@@ -60,8 +60,11 @@ in
 
         local hdr_pid = utils.getpid()
         local hdr_owner = "mpv-" .. tostring(hdr_pid)
+        local hdr_active = false
 
         local function set_hdr(state)
+          if state == hdr_active then return end
+          hdr_active = state
           mp.command_native({
             name = "subprocess",
             playback_only = false,
@@ -69,10 +72,18 @@ in
           })
         end
 
-        mp.observe_property("video-params/gamma", "string", function(_, gamma)
+        local function sync_hdr()
+          if mp.get_property_bool("idle-active") then
+            set_hdr(false)
+            return
+          end
+          local gamma = mp.get_property("video-params/gamma")
           if gamma == nil then return end
           set_hdr(gamma == "pq" or gamma == "hlg")
-        end)
+        end
+
+        mp.observe_property("idle-active", "none", sync_hdr)
+        mp.observe_property("video-params/gamma", "none", sync_hdr)
 
         mp.register_event("shutdown", function() set_hdr(false) end)
       '';
