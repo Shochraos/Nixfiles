@@ -221,6 +221,7 @@
           {
             transparency = 1;
             barInsetPadding = 15;
+            connectedPopouts = true;
 
             island = true;
             islandNotch = true;

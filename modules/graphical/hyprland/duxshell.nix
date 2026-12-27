@@ -284,7 +284,7 @@ in
             blurBorderEnabled = false;
             blurBorderOpacity = 0;
 
-            motionEffect = 2;
+            motionEffect = 3;
             springBounce = 2;
 
             modalDarkenBackground = true;
