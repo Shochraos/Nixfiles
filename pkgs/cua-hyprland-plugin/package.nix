@@ -8,15 +8,15 @@
   python3,
 }:
 let
-  revision = "c41cbc0c629bcf7eafea959a6ed4919b9717eecf";
+  revision = "9daf84643781286443a1fcb949c0e76abfa9bd75";
 in
 hyprlandPlugins.mkHyprlandPlugin (finalAttrs: {
   pluginName = "cua-hyprland-plugin";
-  version = "0.76.3";
+  version = "0.82.1";
 
   src = fetchurl {
     url = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${finalAttrs.version}/cua-hyprland-plugin-${finalAttrs.version}-${revision}.tar.gz";
-    hash = "sha256-bQaqUqwuik4K7/QLaMfD5YuTZUnMK+R7JwoWHgxPxG4=";
+    hash = "sha256-BRlh+A491yE99wNrk63NN+t5X9oj/tnBUnlMPOlzQAg=";
   };
 
   nativeBuildInputs = [
@@ -61,7 +61,7 @@ hyprlandPlugins.mkHyprlandPlugin (finalAttrs: {
 
   meta = {
     description = "Cua input v3 plugin (agent seats and exact-target foreground) for Hyprland";
-    homepage = "https://github.com/trycua/cua/tree/cua-driver-rs-v0.76.3/libs/cua-driver/hyprland-plugin";
+    homepage = "https://github.com/trycua/cua/tree/cua-driver-rs-v0.82.1/libs/cua-driver/hyprland-plugin";
     license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];
   };

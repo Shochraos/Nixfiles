@@ -1,6 +1,6 @@
 { lib }:
 dependency:
-if (dependency.pname or "") == "patchelf" && (dependency.version or "") == "0.15.2" then
+if (dependency.pname or "") == "patchelf" && (dependency.version or "") == "0.19.3" then
   dependency.overrideAttrs (previous: {
     patches = lib.filter (
       patch:

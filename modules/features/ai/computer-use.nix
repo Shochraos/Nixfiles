@@ -9,7 +9,7 @@ let
   compatiblePatchelf = import packageSources.compatiblePatchelf { inherit lib; };
 
   supportedHyprlandVersion = "0.57.2";
-  supportedDriverVersion = "0.76.3";
+  supportedDriverVersion = "0.82.1";
 
   pmCuaDriver = pkgs: inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.pm-cua-driver;
 
@@ -64,7 +64,9 @@ in
           wayland.windowManager.hyprland.plugins = [ "${config.xdg.dataHome}/${pluginFile}" ];
 
           programs.zed-editor.package = pkgs.zed-editor.overrideAttrs (old: {
-            patches = (old.patches or [ ]) ++ [ assets.zedWaylandFirstSeatPatch ];
+            postPatch = (old.postPatch or "") + ''
+              patch -d "$cargoDepsCopy"/*/gpui_linux-* -p3 --fuzz=0 < ${assets.zedWaylandFirstSeatPatch}
+            '';
           });
         })
       ]
