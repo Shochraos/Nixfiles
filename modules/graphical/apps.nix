@@ -19,7 +19,7 @@ in
         home.packages = [
           spotifastPkg
           #pkgs.libreoffice-qt-stable
-          pkgs.apostrophe
+          (pkgs.apostrophe.override { python312Packages = pkgs.python313Packages; })
           pkgs.pdfarranger
           pkgs.kdePackages.filelight
           pkgs.gnome-text-editor
