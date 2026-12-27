@@ -16,10 +16,14 @@
         extraPackages32 = [ pkgs.pkgsi686Linux.libglvnd ];
       };
 
-      environment.sessionVariables.LD_LIBRARY_PATH = [
-        "/run/opengl-driver/lib"
-        "/run/opengl-driver-32/lib"
-      ];
+      environment.sessionVariables = {
+        LD_LIBRARY_PATH = [
+          "/run/opengl-driver/lib"
+          "/run/opengl-driver-32/lib"
+        ];
+        "__GL_SHADER_DISK_CACHE" = "1";
+        "__GL_SHADER_DISK_CACHE_SIZE" = "51539607552"; # 48 GiB
+      };
 
       environment.systemPackages = with pkgs; [
         nvidia-vaapi-driver
@@ -42,8 +46,6 @@
       "LIBVA_DRIVER_NAME" = "nvidia";
       "__GLX_VENDOR_LIBRARY_NAME" = "nvidia";
       "NVD_BACKEND" = "direct";
-      "__GL_SHADER_DISK_CACHE" = "1";
-      "__GL_SHADER_DISK_CACHE_SIZE" = "51539607552"; # 48 GiB
     };
   };
 }
