@@ -74,6 +74,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    dux-edit = {
+      url = "github:duxlabs-dev/dux-edit/stable-2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     dux-greeter = {
       url = "github:duxlabs-dev/dux-greeter/stable-2.2";
       inputs.nixpkgs.follows = "nixpkgs";

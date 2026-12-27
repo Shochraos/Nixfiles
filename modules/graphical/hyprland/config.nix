@@ -71,9 +71,9 @@ in
         "image/png" = "org.gnome.Loupe.desktop";
         "video/mp4" = "mpv.desktop";
         "video/x-matroska" = "mpv.desktop";
-        "text/plain" = "org.gnome.TextEditor.desktop";
-        "text/markdown" = "org.gnome.gitlab.somas.Apostrophe.desktop";
-        "text/x-markdown" = "org.gnome.gitlab.somas.Apostrophe.desktop";
+        "text/plain" = "dev.duxlabs.edit.desktop";
+        "text/markdown" = "dev.duxlabs.edit.desktop";
+        "text/x-markdown" = "dev.duxlabs.edit.desktop";
       };
     };
   };

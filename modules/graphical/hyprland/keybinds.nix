@@ -26,7 +26,7 @@
           {
             _args = [
               "SUPER + T"
-              (lua "hl.dsp.exec_cmd('uwsm-app -- gnome-text-editor')")
+              (lua "hl.dsp.exec_cmd('uwsm-app -- dedit')")
             ];
           }
           {

@@ -22,6 +22,7 @@ in
         imports = [
           inputs.dux-files.nixosModules.default
           inputs.dux-calendar.nixosModules.default
+          inputs.dux-edit.nixosModules.default
           inputs.dux-greeter.nixosModules.default
         ];
 
@@ -57,6 +58,7 @@ in
 
         programs.dank-calendar.enable = true;
         programs.dux-files.enable = true;
+        programs.dux-edit.enable = true;
 
         xdg.mime.defaultApplications."inode/directory" = "dev.duxlabs.files.desktop";
 
