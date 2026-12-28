@@ -99,7 +99,7 @@ in
 
         local label = "@binaural"
         local filter = label .. ":lavfi=[aformat=sample_rates=48000:channel_layouts=7.1[film];amovie=${assets.binauralHrir}[hrir];[film][hrir]headphone=map=FL|FR|FC|LFE|BL|BR|SL|SR:hrir=multich:gain=16.5,alimiter=limit=0.98:level=false:latency=true]"
-        local enabled = true
+        local enabled = false
         local active = false
         local channels = 0
 
