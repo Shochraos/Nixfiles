@@ -23,6 +23,7 @@ in
       amethystTemplate = ../../assets/templates/amethyst.json;
       atticEnqueueScript = ../../assets/scripts/attic-enqueue.sh;
       atticUploadScript = ../../assets/scripts/attic-upload.sh;
+      binauralHrir = ../../assets/hrir/sadie-ii-d2-7.1.wav;
       gameInputScript = ../../assets/scripts/game-input.sh;
       halloyTemplate = ../../assets/templates/halloy.toml;
       hermesDesktopContextMeterPatch = ../../assets/patches/hermes-desktop-context-meter.patch;

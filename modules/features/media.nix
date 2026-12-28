@@ -16,7 +16,6 @@ in
     {
       services.jellyfin-mpv-shim = {
         enable = true;
-        package = pkgs.jellyfin-mpv-shim.override { mpv = config.programs.mpv.finalPackage; };
         settings = builtins.fromJSON (builtins.readFile assets.jellyfinMpvShimConfig);
       };
       home.packages = [ config.services.jellyfin-mpv-shim.package ];
@@ -26,14 +25,6 @@ in
 
       programs.mpv = {
         enable = true;
-        package = pkgs.mpv.override {
-          mpv-unwrapped = pkgs.mpv-unwrapped.override { ffmpeg = pkgs.ffmpeg-full; };
-          scripts = with pkgs.mpvScripts; [
-            uosc
-            thumbfast
-            mpris
-          ];
-        };
 
         config = {
           vo = "gpu-next";
@@ -47,6 +38,12 @@ in
           profile-restore = "copy-equal";
           vf-append = "@dolby-vision:format:hdr10plus=no";
         };
+
+        scripts = with pkgs; [
+          mpvScripts.uosc
+          mpvScripts.thumbfast
+          mpvScripts.mpris
+        ];
 
         scriptOpts = {
           uosc = {
@@ -101,7 +98,7 @@ in
         local mp = require 'mp'
 
         local label = "@binaural"
-        local filter = label .. ":lavfi=[aformat=channel_layouts=7.1,sofalizer=sofa=${pkgs.libmysofa}/share/libmysofa/default.sofa:gain=16]"
+        local filter = label .. ":lavfi=[aformat=sample_rates=48000:channel_layouts=7.1[film];amovie=${assets.binauralHrir}[hrir];[film][hrir]headphone=map=FL|FR|FC|LFE|BL|BR|SL|SR:hrir=multich:gain=16.5,alimiter=limit=0.98:level=false:latency=true]"
         local enabled = true
         local active = false
         local channels = 0
