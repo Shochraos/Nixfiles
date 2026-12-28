@@ -651,11 +651,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795172690,
-        "narHash": "sha256-X35D4KZ3d94bWQ3R+d6fiKPNyrC+B3cfHl8eE4Nh/PY=",
+        "lastModified": 1798480632,
+        "narHash": "sha256-gTelmqype/lQw0/1o6Ft3vwwh8YD2UIh27scxGUeOuY=",
         "owner": "Shochraos",
         "repo": "game-chat-mix",
-        "rev": "6bae33aad11bd5c6b549008e8a511cfb1f982b93",
+        "rev": "169777619d4e4052219d41613f209a1ffd414d8b",
         "type": "github"
       },
       "original": {
