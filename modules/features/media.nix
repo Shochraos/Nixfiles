@@ -16,6 +16,7 @@ in
     {
       services.jellyfin-mpv-shim = {
         enable = true;
+        package = pkgs.jellyfin-mpv-shim.override { mpv = config.programs.mpv.finalPackage; };
         settings = builtins.fromJSON (builtins.readFile assets.jellyfinMpvShimConfig);
       };
       home.packages = [ config.services.jellyfin-mpv-shim.package ];
@@ -25,6 +26,14 @@ in
 
       programs.mpv = {
         enable = true;
+        package = pkgs.mpv.override {
+          mpv-unwrapped = pkgs.mpv-unwrapped.override { ffmpeg = pkgs.ffmpeg-full; };
+          scripts = with pkgs.mpvScripts; [
+            uosc
+            thumbfast
+            mpris
+          ];
+        };
 
         config = {
           vo = "gpu-next";
@@ -32,12 +41,6 @@ in
           osc = "no";
           border = "no";
         };
-
-        scripts = with pkgs; [
-          mpvScripts.uosc
-          mpvScripts.thumbfast
-          mpvScripts.mpris
-        ];
 
         scriptOpts = {
           uosc = {
@@ -86,6 +89,44 @@ in
         mp.observe_property("video-params/gamma", "none", sync_hdr)
 
         mp.register_event("shutdown", function() set_hdr(false) end)
+      '';
+
+      xdg.configFile."mpv/scripts/binaural.lua".text = ''
+        local mp = require 'mp'
+
+        local label = "@binaural"
+        local filter = label .. ":lavfi=[aformat=channel_layouts=7.1,sofalizer=sofa=${pkgs.libmysofa}/share/libmysofa/default.sofa:gain=16]"
+        local enabled = true
+        local active = false
+        local channels = 0
+
+        local function sync_filter()
+          local wanted = enabled and channels >= 5
+          if wanted == active then return end
+          active = wanted
+          if wanted then
+            mp.commandv("af", "add", filter)
+          else
+            mp.commandv("af", "remove", label)
+          end
+        end
+
+        local function set_channels(count)
+          if count == nil then return end
+          channels = count
+          sync_filter()
+        end
+
+        mp.add_hook("on_loaded", 50, function()
+          set_channels(mp.get_property_number("current-tracks/audio/demux-channel-count"))
+        end)
+        mp.observe_property("audio-params/channel-count", "number", function(_, count) set_channels(count) end)
+
+        mp.add_key_binding("b", "toggle-binaural", function()
+          enabled = not enabled
+          sync_filter()
+          mp.osd_message("Binaural: " .. (enabled and "on" or "off"))
+        end)
       '';
     };
 }
