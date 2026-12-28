@@ -95,6 +95,11 @@ in
                   default = false;
                   description = "Output is HDR-capable. Used as the target of `hdr-set`.";
                 };
+                maxLuminance = mkOption {
+                  type = types.nullOr types.ints.positive;
+                  default = null;
+                  description = "Peak brightness in nits that Hyprland reports to HDR clients. Set it when the display's EDID leaves the peak out, because Hyprland then assumes 10000. Null uses the EDID.";
+                };
                 bitdepth = mkOption {
                   type = types.nullOr (
                     types.enum [

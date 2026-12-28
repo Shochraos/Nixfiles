@@ -168,6 +168,7 @@
       host.outputs."HDMI-A-1" = {
         primary = true;
         hdr = true;
+        maxLuminance = 750;
         bitdepth = 10;
         mode = "3840x2160@143.988";
         position = "0x1440";

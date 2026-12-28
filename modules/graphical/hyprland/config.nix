@@ -5,7 +5,8 @@ let
     lib.optionalAttrs (output.mode != null) { inherit (output) mode; }
     // lib.optionalAttrs (output.position != null) { inherit (output) position; }
     // lib.optionalAttrs (output.scale != null) { inherit (output) scale; }
-    // lib.optionalAttrs (output.bitdepth != null) { inherit (output) bitdepth; };
+    // lib.optionalAttrs (output.bitdepth != null) { inherit (output) bitdepth; }
+    // lib.optionalAttrs (output.maxLuminance != null) { max_luminance = output.maxLuminance; };
 
   monitorRules =
     outputs:
