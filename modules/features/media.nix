@@ -42,6 +42,12 @@ in
           border = "no";
         };
 
+        profiles.dolby-vision = {
+          profile-cond = ''get("current-tracks/video/dolby-vision-profile") or get("video-params/colormatrix") == "dolbyvision"'';
+          profile-restore = "copy-equal";
+          vf-append = "@dolby-vision:format:hdr10plus=no";
+        };
+
         scriptOpts = {
           uosc = {
             controls = "menu,gap:0.5,<has_many_video>video,<has_many_audio>audio,<video,audio>subtitles,space,play-pause,space,<video,audio>gap:1.0,<has_many_audio>gap:1.0,<has_many_video>gap:1.0,gap:0.5,fullscreen";
