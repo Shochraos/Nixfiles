@@ -25,17 +25,21 @@
           static_speed = 0.3;
           temperature_key = "edge";
           interval_ms = 500;
-          spindown_delay_ms = 5000;
-          change_threshold = 5;
+          spindown_delay_ms = 7000;
+          change_threshold = 2;
           auto_threshold = 50;
           curve = {
             "40" = 0.3;
-            "60" = 0.35;
-            "70" = 0.4;
-            "80" = 0.6;
+            "60" = 0.38;
+            "70" = 0.48;
+            "80" = 0.55;
             "85" = 1.0;
           };
         };
+        power_cap = 515.0;
+        gpu_clock_offsets."0" = 180;
+        mem_clock_offsets."0" = 2000;
+        voltage_boost = 100;
       };
 
       boot.kernelParams = [ "nvme_core.default_ps_max_latency_us=0" ];
