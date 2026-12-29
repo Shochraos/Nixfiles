@@ -19,6 +19,7 @@
         glasstop = "http://192.168.30.6:8080";
 
         # Containers
+        anibridge = "http://192.168.10.2:4848";
         attic = "http://192.168.10.2:8085";
         autobrr = "http://192.168.10.2:7474";
         cloud = "http://192.168.10.2:8666";
