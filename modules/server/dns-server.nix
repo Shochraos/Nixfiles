@@ -198,6 +198,7 @@
           "@@||*^$client=192.168.60.0/24,important"
           "@@||*^$client=fdba:457d:2cbe:50::/64,important"
           "@@||*^$client=fdba:457d:2cbe:60::/64,important"
+          "||s-cdn.anthropic.com^"
         ];
         filters = [
           {
